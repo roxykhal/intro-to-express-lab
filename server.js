@@ -10,8 +10,11 @@ app.get('/greetings/:username', (req, res) => {
     const username = req.params.username;
     const age = req.query.age;
 
-    res.send(`Hello there, ${username} my age is ${age}`);
-
+  if(!age) {
+    res.send('Error: You need to add your age');
+  } else {
+    res.send(`Your name is ${username} and your age is ${age}`)
+  }
 });
 
 //http://localhost:3000/greetings/roxy?age=25
@@ -23,14 +26,13 @@ app.get('/greetings/:username', (req, res) => {
 // Validation: If the parameter is not a number, respond with “You must specify a number.” For instance, /roll/potato should trigger this response.
 
 //All values in Express are strings, so first you need to convert the param to a Number to check against it.
-app.get('/roll/:numberparameter', (req, res) => {
-    const numberparameter = Number(req.params.numberparameter);
+app.get('/roll/:limit', (req, res) => {
+    const limit = Number(req.params.limit);
 
-
-    if (isNaN(numberparameter)) {
+    if (isNaN(limit)) {
         res.send('You must specify a number');
     } else {
-        return res.send(`You have rolled ${Math.floor(Math.random(numberparameter) * 100)}`);
+        return res.send(`You have rolled ${Math.floor(Math.random() * (limit))}`);
     }
 });
 
